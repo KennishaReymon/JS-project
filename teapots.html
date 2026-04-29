@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://googleapis.com" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css" integrity="sha512-WxpJXPm/Is1a/dzEdhdaoajpgizHQimaLGL/QqUIAjIihlQqlPQb1V9vkGs9+VzXD7rgI6O+UsSKl4u5K36Ydw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+
+
+
+
+  <style>
+
+
+
+/* Zoom & Color Transition for Cards and Banners */
+.card, .banner-box {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+/* Product Card Hover State */
+.card:hover {
+    transform: scale(1.05);
+    background-color: #ff4d6d !important;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.6) !important;
+    z-index: 5;
+}
+
+.card:hover h6, 
+.card:hover p {
+    color: #ffffff !important;
+}
+
+.card:hover .btn {
+    background-color: #ffffff !important;
+    color: #ff4d6d !important;
+}
+
+/* Banner Hover State */
+.banner-box:hover {
+    transform: scale(1.03);
+    background-blend-mode: overlay;
+    background-color: rgba(255, 77, 109, 0.4) !important;
+}
+
+
+
+
+.cart-btn {
+  color: white;
+  transition: transform 0.3s ease;
+    z-index: 1000;
+ font-size: 24px;
+}
+
+.me-3 {
+  color: white;
+  transition: transform 0.3s ease;
+    z-index: 1000;
+ font-size: 24px;
+
+}
+
+
+
+
+
+/* style for the cart page */
+.up-arrow {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #ff4d6d;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.up-arrow:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+
+
+/* style for back to home */
+.house-btn {
+    color: white;
+  transition: transform 0.3s ease;
+    z-index: 1000;
+ font-size: 24px; 
+}
+
+.house-btn:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+
+
+
+
+ 
+</style>
+
+
+
+
+
+  <div class="d-flex align-items-center ps-4 pe-4 gap-3 justify-content-between py-3" 
+     style="background-color: #aa5252; border-bottom: 2px solid #aa5252;">
+     
+  <span class="d-flex align-items-center gap-2">
+    <!-- Logo with Pink Heart Glow -->
+    <img src="./images-JS/logo mug 2.png" style="
+      height: 100px; 
+      filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 15px #ff4d6d);">
+      
+    <!-- Neon Style -->
+    <span class="ms-2" style="
+      font-family: 'Dancing Script', cursive; 
+      font-size: 2.2rem; 
+      color: #fff; 
+      line-height: 1;
+      text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 15px #fff,
+        0 0 20px #fff,
+        0 0 60px #ff4d6d;">
+      The Mug Store
+    </span>
+  </span>
+
+<span style="display: inline-flex; gap: 15px; align-items: center;">
+    <a href="cart.html" class="cart-btn">
+    <i class="fas fa-shopping-cart"></i>
+    </a>
+    <a href="liked.html" class="me-3">
+    <i class="fa-solid fa-heart" style=""></i>
+    </a>
+    <a href="#" class="up-arrow">
+    <i class="fa-solid fa-arrow-up" style=""></i>
+    </a>
+    <a href="working model.html" class="house-btn">
+    <i class="fa-solid fa-house"></i>
+</a>
+
+
+  </span>
+
+
+
+  </div>
+
+   
+  <!-- 8 Product Column Section -->
+<div class="container mt-5 pt-4">
+    <!-- Main Heading with Shadow -->
+<h1 class="text-center mb-2 fw-bold" style="color: #aa5252; font-family: 'Pinyon Script', cursive; font-size: 4.5rem; text-shadow: 2px 2px 8px rgba(170, 82, 82, 0.3);">
+   <i class="fa-brands fa-bluesky me-3" style="color: #ff4d6d; font-size: 2.5rem; filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.5));"></i>
+    Tea Pots
+     <i class="fa-brands fa-bluesky me-3" style="color: #ff4d6d; font-size: 2.5rem; filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.5));"></i>
+</h1>
+
+
+<p class="text-center mb-5" style="color: #444; font-weight: 500; letter-spacing: 2px; font-style: italic;">
+    — your tea's new favorite Home —
+</p>
+
+    <div id="new-product-grid" class="row g-4">
+    </div>
+</div>
+
+
+
+<script>
+  const newProducts = [
+    { id: 25, name: "The Steep & Stone", price: "$55.00", img:'./images-JS/steep and stone.jpg'},
+    { id: 26, name: "Aura Infuser", price: "$45.00", img:'./images-JS/aura infuser.jpg'},
+    { id: 27, name: "Iron Petal", price: "$95.00", img:'./images-JS/iron petal.jpg'},
+    { id: 28, name: "Vesper Kettle", price: "$70.00", img:'./images-JS/vesper kettle.jpg'},
+    { id: 29, name: "Gilded Spout", price: "$150.00", img:'./images-JS/gilded spout.jpg'},
+    { id: 30, name: "Zen Flow", price: "$40.00", img:'./images-JS/zen flow.jpg'},
+    { id: 31, name: "The Tea Terrace", price: "$75.00", img:'./images-JS/terrace teapot.jpg'},
+    { id: 32, name: "Mist & Moist", price: "$80.00", img:'./images-JS/mist and moist.jpg'},
+
+]
+
+
+
+// 2. Function to Display the New Section
+function displayNewSection(items) {
+    const newGrid = document.getElementById('new-product-grid');
+    if (!newGrid) return;
+
+    // Check localStorage so hearts stay pink if already liked
+    let likedItems = JSON.parse(localStorage.getItem('likedProducts')) || [];
+
+    newGrid.innerHTML = items.map(item => {
+        const isLiked = likedItems.some(p => p.name === item.name);
+        const heartStyle = isLiked ? "fa-solid" : "fa-regular";
+
+        return `
+        <div class="col-md-3 col-6 mb-4">
+            <div class="card border-0 rounded-4 h-100" style="box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4), 0 4px 10px rgba(255, 77, 109, 0.3); margin: 5px;">
+                <img src="${item.img}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="${item.name}">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold" style="color: #aa5252;">${item.name}</h6>
+                    <p class="text-muted small mb-3">${item.price}</p>
+                    
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <!-- Add to Cart Button -->
+                        <button onclick="addToCart(${item.id})" class="btn btn-sm text-white rounded-pill px-3" style="background-color: #ff4d6d;">
+                            + Add to Cart
+                        </button>
+
+                        <!-- Heart Button -->
+                        <button class="btn border-0 rounded-circle p-2" 
+                                onclick="addToLikes(this, '${item.name.replace(/'/g, "\\'")}', '${item.img}', '${item.price}')">
+                            <i class="${heartStyle} fa-heart" style="color: #ff4d6d; font-size: 1.2rem;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `}).join('');
+}
+
+// 3. Shared Function to Handle Liking/Unliking
+function addToLikes(btn, name, img, price) {
+    let likedProducts = JSON.parse(localStorage.getItem('likedProducts')) || [];
+    const icon = btn.querySelector('i');
+    const index = likedProducts.findIndex(p => p.name === name);
+
+    if (index === -1) {
+        // Add to Likes
+        likedProducts.push({ name, img, price });
+        icon.classList.replace('fa-regular', 'fa-solid');
+        alert(name + " added to favorites! ❤️");
+    } else {
+        // Remove from Likes
+        likedProducts.splice(index, 1);
+        icon.classList.replace('fa-solid', 'fa-regular');
+        alert(name + " removed from favorites.");
+    }
+
+    localStorage.setItem('likedProducts', JSON.stringify(likedProducts));
+}
+
+// 4. Initialize the display
+displayNewSection(newProducts);
+
+
+
+
+
+
+
+
+
+// function for cart
+
+function addToCart(productId) {
+    let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    
+    
+    const allProducts = [...newProducts];
+    
+    
+    const product = allProducts.find(p => p.id === productId);
+    
+
+    if (!product) {
+        console.error("Product with ID " + productId + " not found!");
+        return;
+    }
+
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    localStorage.setItem('myCart', JSON.stringify(cart));
+    alert(`${product.name} added to cart!`);
+}
+
+
+
+</script>

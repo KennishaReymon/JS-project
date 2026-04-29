@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Elegant Mugs</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #fdf8f8; 
+            font-family: 'Poppins', sans-serif;
+            color: #4a4a4a;
+        }
+        
+        .cart-wrapper { 
+            max-width: 900px; 
+            margin: 60px auto; 
+            padding: 0 20px;
+        }
+        h2 { 
+            font-family: 'Playfair Display', serif; 
+            color: #8d4444; 
+            letter-spacing: 1px;
+        }
+        .cart-card { 
+            background: white;
+            border-radius: 20px; 
+            border: none; 
+            box-shadow: 0 10px 30px rgba(170, 82, 82, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .item-row {
+            border-bottom: 1px solid #f1f1f1;
+            padding: 20px 0;
+        }
+        .item-row:last-child { border-bottom: none; }
+        .product-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .btn-checkout {
+            background-color: #ff4d6d;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-checkout:hover {
+            background-color: #ef233c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+        .remove-btn {
+            font-size: 0.8rem;
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .remove-btn:hover { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+<div class="cart-wrapper">
+    <div class="text-center mb-5">
+        <h2>Your Selection</h2>
+        <a href="working model.html" class="text-muted small text-decoration-none">← Continue Shopping</a>
+    </div>
+
+    <div class="row g-4">
+        
+        <div class="col-md-7">
+            <div class="card cart-card p-4" id="cart-items-container">
+                
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="col-md-5">
+            <div class="card cart-card p-4">
+                <h6 class="fw-bold mb-4">Summary</h6>
+                <div class="d-flex justify-content-between mb-2 small text-muted">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-4 small text-muted">
+                    <span>Shipping</span>
+                    <span>Calculated at checkout</span>
+                </div>
+                <hr class="text-muted opacity-25">
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fw-bold">Total</span>
+                    <span class="fw-bold fs-5" id="total-amount" style="color: #ff4d6d;">$0.00</span>
+                </div>
+                <button class="btn btn-checkout text-white w-100 mb-3">Checkout</button>
+                <div class="text-center">
+                    <span onclick="clearCart()" class="remove-btn">Empty Cart</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+
+
+    const container = document.getElementById('cart-items-container');
+    const totalDisplay = document.getElementById('total-amount');
+    const subtotalDisplay = document.getElementById('subtotal');
+
+
+
+
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    
+    // Clear the container
+    container.innerHTML = '';
+    let total = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = '<p>Your cart is empty.</p>';
+        if (subtotalDisplay) subtotalDisplay.innerText = '$0.00';
+        if (totalDisplay) totalDisplay.innerText = '$0.00';
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        
+        let priceString = item.price || "$0"; 
+        let cleanPrice = parseFloat(priceString.replace('$', '')) || 0;
+        
+        let qty = parseInt(item.quantity) || 1;
+        let itemTotal = cleanPrice * qty;
+        total += itemTotal;
+
+        
+        const itemImg = item.img || 'placeholder.jpg';
+
+        const row = document.createElement('div');
+        row.className = 'cart-item-row';
+        row.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; border-bottom: 1px solid #ddd;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="${itemImg}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover;">
+                    <div>
+                        <h4 style="margin: 0;">${item.name}</h4>
+                        <p style="margin: 0;">$${cleanPrice.toFixed(2)} x ${qty}</p>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <p style="font-weight: bold; margin: 0;">$${itemTotal.toFixed(2)}</p>
+                    <button onclick="removeItem(${index})" style="cursor: pointer; margin-top: 5px;">
+                        ${qty > 1 ? '−' : '×'}
+                    </button>
+                </div>
+            </div>
+        `;
+        container.appendChild(row);
+    });
+
+    // 3. UPDATE TOTALS
+    const formattedTotal = `$${total.toFixed(2)}`;
+    if (subtotalDisplay) subtotalDisplay.innerText = formattedTotal;
+    if (totalDisplay) totalDisplay.innerText = formattedTotal;
+}
+
+
+
+
+
+
+// function loadCart() {
+//     const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    
+//     if (cart.length === 0) {
+//         container.innerHTML = `
+//             <div class="text-center py-5">
+//                 <p class="text-muted">Your tray is empty.</p>
+//             </div>`;
+//         totalDisplay.innerText = "$0.00";
+//         subtotalDisplay.innerText = "$0.00";
+//         return;
+//     }
+
+//     let total = 0;
+//     container.innerHTML = cart.map((item, index) => {
+//         // Clean the price string and convert to number
+//         const price = parseFloat(item.price.replace('$', ''));
+        
+//         // NEW: Multiply price by the quantity
+//         const itemTotal = price * (item.quantity || 1); 
+//         total += itemTotal;
+
+//         return `
+//             <div class="item-row d-flex align-items-center mb-3">
+//                 <img src="${item.img}" class="product-img" alt="${item.name}">
+//                 <div class="ms-3 flex-grow-1">
+//                     <h6 class="mb-0 fw-bold small">${item.name}</h6>
+//                     <!-- NEW: Shows price and quantity (e.g., $10.00 x 2) -->
+//                     <span class="text-muted small">${item.price} x ${item.quantity || 1}</span>
+//                 </div>
+//                 <div class="fw-bold me-3">$${itemTotal.toFixed(2)}</div>
+//                 <span onclick="removeItem(${index})" class="remove-btn" style="cursor:pointer; color: #ff4d6d;">Remove</span>
+//             </div>
+//         `;
+//     }).join('');
+
+//     const formattedTotal = `$${total.toFixed(2)}`;
+//     totalDisplay.innerText = formattedTotal;
+//     subtotalDisplay.innerText = formattedTotal;
+// }
+
+
+    
+//   function loadCart() {
+//     const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    
+//     if (cart.length === 0) {
+//         container.innerHTML = `
+//             <div class="text-center py-5">
+//                 <p class="text-muted">Your tray is empty.</p>
+//             </div>`;
+//         totalDisplay.innerText = "$0.00";
+//         subtotalDisplay.innerText = "$0.00";
+//         return;
+//     }
+
+//     let total = 0;
+//     container.innerHTML = cart.map((item, index) => {
+//         Clean the price string and convert to number
+//         const price = parseFloat(item.price.replace('$', ''));
+        
+//         NEW: Multiply price by the quantity
+//         const itemTotal = price * (item.quantity || 1); 
+//         total += itemTotal;
+
+//         return `
+//             <div class="item-row d-flex align-items-center mb-3">
+//                 <img src="${item.img}" class="product-img" alt="${item.name}">
+//                 <div class="ms-3 flex-grow-1">
+//                     <h6 class="mb-0 fw-bold small">${item.name}</h6>
+//                     <!-- NEW: Shows price and quantity (e.g., $10.00 x 2) -->
+//                     <span class="text-muted small">${item.price} x ${item.quantity || 1}</span>
+//                 </div>
+//                 <div class="fw-bold me-3">$${itemTotal.toFixed(2)}</div>
+//                 <span onclick="removeItem(${index})" class="remove-btn" style="cursor:pointer; color: #ff4d6d;">Remove</span>
+//             </div>
+//         `;
+//     }).join('');
+
+//     const formattedTotal = `$${total.toFixed(2)}`;
+//     totalDisplay.innerText = formattedTotal;
+//     subtotalDisplay.innerText = formattedTotal;
+
+
+
+
+
+
+
+
+
+
+
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    
+    if (cart[index].quantity > 1) {
+        cart[index].quantity -= 1; // Decrement if more than 1
+    } else {
+        cart.splice(index, 1); // Remove from list if only 1 left
+    }
+    
+    localStorage.setItem('myCart', JSON.stringify(cart));
+    loadCart(); // Refresh the display
+}
+
+
+    function clearCart() {
+        if(confirm("Are you sure you want to clear your cart?")) {
+            localStorage.removeItem('myCart');
+            loadCart();
+        }
+    }
+
+    loadCart();
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ 
+
+
+  <link href="https://googleapis.com" rel="stylesheet">
+
+<style>
+
+
+
+/* Zoom & Color Transition for Cards and Banners */
+.card, .banner-box {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+/* Product Card Hover State */
+.card:hover {
+    transform: scale(1.05);
+    background-color: #ff4d6d !important;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.6) !important;
+    z-index: 5;
+}
+
+.card:hover h6, 
+.card:hover p {
+    color: #ffffff !important;
+}
+
+.card:hover .btn {
+    background-color: #ffffff !important;
+    color: #ff4d6d !important;
+}
+
+/* Banner Hover State */
+.banner-box:hover {
+    transform: scale(1.03);
+    background-blend-mode: overlay;
+    background-color: rgba(255, 77, 109, 0.4) !important;
+}
+
+ 
+.cart-btn {
+  color: white;
+  transition: transform 0.3s ease;
+    z-index: 1000;
+ font-size: 24px;
+}
+
+.me-3 {
+  color: white;
+  transition: transform 0.3s ease;
+    z-index: 1000;
+ font-size: 24px;
+
+}
+
+
+
+/* style for the cart page */
+.up-arrow {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #ff4d6d;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.up-arrow:hover {
+  transform: scale(1.1);
+  color: white;
+}
+
+
+.cart-btn:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+
+
+.me-3:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+
+
+<!-- Lovey-Dovey Cafe Header -->
+<div class="d-flex align-items-center ps-4 pe-4 gap-3 justify-content-between py-3" 
+     style="background-color: #aa5252; border-bottom: 2px solid #aa5252;">
+     
+  <span class="d-flex align-items-center gap-2">
+    <!-- Logo with Pink Heart Glow -->
+    <img src="./images-JS/logo mug 2.png" style="
+      height: 100px; 
+      filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 15px #ff4d6d);">
+      
+    <!-- Sweet Pink Neon Script -->
+    <span class="ms-2" style="
+      font-family: 'Dancing Script', cursive; 
+      font-size: 2.2rem; 
+      color: #fff; 
+      line-height: 1;
+      text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 15px #fff,
+        0 0 20px #fff,
+        0 0 60px #ff4d6d;">
+      The Mug Store
+    </span>
+  </span>
+  <!-- Romantic Search Bar -->
+  <div class="input-group rounded-pill overflow-hidden border border-0 shadow" 
+       style="width: 700px; background-color:  pink;">
+      <input type="text" id="search-input" 
+             class="form-control border-0 shadow-none px-4" 
+             placeholder="Find your favorite mug..." 
+             onkeyup="filterProducts()"
+             style="
+               background: transparent; 
+               color: #fff; 
+              text-shadow: 
+               0 0 4px #fff,        /* Tight white core */
+               0 0 10px #ff4d6d,     /* Tight pink hug */
+               0 0 25px #ff4d6d,    /* Medium pink spread */
+               0 0 30px #ff4d6d;    /* Soft outer aura */">
+
+      
+      <button class="btn border-0 pe-4" style="background: transparent;" data-bs-toggle="offcanvas" data-bs-target="#product-area">
+        <i class="fa-solid fa-magnifying-glass" style="color: #fff; filter: drop-shadow(0 0 5px #ff4d6d);"></i>
+      </button>
+
+<!-- <div class="offcanvas offcanvas-top" id="product-area">
+  <div class="offcanvas-header">
+
+  </div>
+  <div class="offcanvas-body">hi </div>
+</div> -->
+
+
+
+<!-- Search Results Offcanvas -->
+<!-- Search Results Offcanvas (Right Side) -->
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="searchOffcanvas" style="width: 400px; background-color: #FFF8F0; border-left: 5px solid #ff4d6d; top: 120px; height: calc(100vh - 120px);">
+  <div class="offcanvas-header" style="border-bottom: 1px solid rgba(255, 77, 109, 0.2);">
+    <h5 class="offcanvas-title" style="color: #aa5252; font-family: 'Dancing Script', cursive; font-size: 1.8rem;">Live Search ❤️</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="search-results-grid" class="row g-3">
+      <!-- Search results will appear here -->
+    </div>
+  </div>
+</div>
+
+
+
+
+  </div>
+
+  <!-- Icons in Soft Pink -->
+  <span style="display: inline-flex; gap: 15px; align-items: center;">
+    <a href="cart.html" class="cart-btn">
+    <i class="fas fa-shopping-cart"></i>
+    </a>
+    <a href="liked.html" class="me-3">
+    <i class="fa-solid fa-heart" style=""></i>
+    </a>
+    <a href="#" class="up-arrow">
+    <i class="fa-solid fa-arrow-up" style=""></i>
+    </a>
+
+
+  </span>
+</div>
+
+
+<!-- <i class="fa-solid fa-heart" style="color: #ff4d6d; cursor: pointer; filter: drop-shadow(0 0 5px #ff4d6d);"></i> -->
+
+
+<!-- Extra Navigation Bar -->
+<!-- Neon Navigation Bar -->
+<div class="py-2 mb-4" style="background-color: #aa5252; border-top: 1px solid rgba(255,255,255,0.2);">
+  <div class="container d-flex justify-content-center gap-5">
+    <a href="#" class="text-white text-decoration-none fw-bold small text-uppercase" style="letter-spacing: 1px; text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;">Home</a>
+    <a href="#product-area" class="text-white text-decoration-none fw-bold small text-uppercase" style="letter-spacing: 1px; text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;">New Arrivals</a>
+    <a href="#new-product-grid" class="text-white text-decoration-none fw-bold small text-uppercase" style="letter-spacing: 1px; text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;">Limited editions</a>
+    <a href="teapots.html" class="text-white text-decoration-none fw-bold small text-uppercase" style="letter-spacing: 1px; text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;">TeaPots</a>
+    <a href="tea stands.html" class="text-white text-decoration-none fw-bold small text-uppercase" style="letter-spacing: 1px; text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;">Tea cup Stands</a>
+    <a href="#contact" class="text-white text-decoration-none fw-bold small text-uppercase" style="letter-spacing: 1px; text-shadow: 0 0 5px #fff, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;">Contact</a>
+  </div>
+</div>
+
+
+
+
+<!-- Hero Section -->
+<div class="container-fluid px-0">
+  <div class="rounded-4 d-flex align-items-center p-5 shadow-lg" 
+       style="min-height: 100vh; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),url('images-JS/banner.jpeg'); background-size: cover; background-position: center;">
+     <div class="text-white">
+        <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #ff4d6d;">Valentine's Special</span>
+        <h1 class="display-4 fw-bold" style="font-family: 'Dancing Script', cursive; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">Cozy Mugs for <br> Warm Hearts</h1>
+        <p class="fs-5 mb-4">Discover our handcrafted collection <br> designed for your perfect coffee moments.</p>
+        <a href="valentines.html">
+    <button class="btn btn-lg rounded-pill text-white px-5 shadow" style="background-color: #ff4d6d;">
+        Shop Now
+    </button>
+</a>
+
+     </div>
+  </div>
+</div>
+
+
+
+
+<!-- 2. RESULT AREA (Where products show up) -->
+<div class="container mt-4">
+    <h1 style="color: #aa5252; font-family: 'Pinyon Script', cursive; font-size: 3rem;">New Arrivals</h1>
+    <div id="product-area" class="row g-4">
+        <!-- JavaScript will put items here -->
+    </div>
+</div>
+
+
+
+
+<!-- Today's Discounts Banners -->
+<div class="container-fluid px-0 mt-5">
+    <div class="container mb-4">
+        <h1 style="color: #aa5252; font-family: 'Pinyon Script', cursive; font-size: 3rem;">Today's Discounts</h1>
+    </div>
+    <div class="row g-0"> 
+        <!-- Banner 1 -->
+        <div class="col-md-6 p-2">
+            <div class="banner-box d-flex align-items-center justify-content-start p-5 rounded-4 shadow-sm" 
+                 style="min-height: 350px; background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('./images-JS/bannerI.1.jpg'); background-size: cover; background-position: center;">
+                <div class="text-white">
+                    <h2 class="fw-bold mb-2" style="font-family: 'Pinyon Script', cursive; font-size: 3.5rem;">Sweet Savings</h2>
+                    <p class="fs-4 mb-4">Get 30% OFF on all Ceramic Mugs</p>
+                    <button class="btn btn-outline-light rounded-pill px-4 fw-bold shadow-sm">Claim Offer</button>
+                </div>
+            </div>
+        </div>
+        <!-- Banner 2 -->
+        <div class="col-md-6 p-2">
+            <div class="banner-box d-flex align-items-center justify-content-start p-5 rounded-4 shadow-sm" 
+                 style="min-height: 350px; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('./images-JS/bannerII.jpg'); background-size: cover; background-position: center;">
+                <div class="text-white">
+                    <h2 class="fw-bold mb-2" style="font-family: 'Pinyon Script', cursive; font-size: 3.5rem;">Morning Magic</h2>
+                    <p class="fs-4 mb-4">Buy 2 Get 1 Free on Espresso Sets</p>
+                    <button class="btn btn-outline-light rounded-pill px-4 fw-bold shadow-sm">Shop Bundle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 8 Product Column Section -->
+<div class="container mt-5 pt-4">
+    <h1 class="text-center mb-5 fw-bold" style="color: #aa5252; font-family: 'Pinyon Script', cursive; font-size: 4.5rem;">Limited Edition Designs</h1>
+    <div id="new-product-grid" class="row g-4">
+        <!-- JS injects 8 items here -->
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- Contact Us Section -->
+
+<div class="text-center mb-5 mt-5" id="contact">
+  <h2 class="fw-bold display-4" style="color: #ff4d6d;">Contact Us</h2>
+  <div class="mx-auto mt-2" style="width: 60px; height: 4px; background-color: #ff4d6d; border-radius: 2px;"></div>
+  <p class="text-muted mt-3 fs-5">We'd love to hear from you! Send us a message or visit our studio.</p>
+</div>
+
+
+<section class="py-5" style="background-color: #fffafb;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      
+      
+      <div class="col-lg-6">
+        <h2 class="fw-bold mb-4" style="color: #ff4d6d;">Get in Touch</h2>
+        <p class="text-muted mb-4">Have questions about our mugs? We're here to help!</p>
+        <form>
+          <div class="mb-3">
+            <input type="text" class="form-control border-pink" placeholder="Your Name" style="border-color: #ffcad4;">
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control border-pink" placeholder="Your Email" style="border-color: #ffcad4;">
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control border-pink" rows="4" placeholder="Your Message" style="border-color: #ffcad4;"></textarea>
+          </div>
+          <button type="submit" class="btn text-white w-100 fw-bold" style="background-color: #ff4d6d;">Send Message</button>
+        </form>
+      </div>
+
+      
+      <div class="col-lg-5 offset-lg-1">
+        <div class="p-4 rounded-4 shadow-sm bg-white border" style="border-color: #ffcad4;">
+          <h4 class="fw-bold mb-4" style="color: #ff4d6d;">Contact Information</h4>
+          
+          <div class="d-flex mb-4">
+            <div class="me-3 fs-4" style="color: #ff4d6d;"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h6 class="fw-bold mb-0">Our Studio</h6>
+              <p class="text-muted mb-0">123 Ceramic Way, Pottery District<br>Mugtown, NY 10001</p>
+            </div>
+          </div>
+
+          <div class="d-flex mb-4">
+            <div class="me-3 fs-4" style="color: #ff4d6d;"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <h6 class="fw-bold mb-0">Call Us</h6>
+              <p class="text-muted mb-0">+1 (555) 123-4567</p>
+            </div>
+          </div>
+
+          <div class="d-flex mb-4">
+            <div class="me-3 fs-4" style="color: #ff4d6d;"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h6 class="fw-bold mb-0">Email Us</h6>
+              <p class="text-muted mb-0">hello@mugstore.com</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-top mt-4">
+            <h6 class="fw-bold mb-3" style="color: #ff4d6d;">Follow Our Brews</h6>
+            <div class="d-flex gap-3 fs-5" style="color: #ff4d6d;">
+              <a href="#" class="text-decoration-none" style="color: inherit;"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="text-decoration-none" style="color: inherit;"><i class="fa-brands fa-facebook"></i></a>
+              <a href="#" class="text-decoration-none" style="color: inherit;"><i class="fa-brands fa-pinterest"></i></a>
+              <a href="#" class="text-decoration-none" style="color: inherit;"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- footer -->
+<footer class="pt-5 pb-4 mt-5" style="background-color: #ffa4b4; color:#fff">
+  <div class="container">
+    <div class="row g-4">
+      
+      <!-- Column 1: Mug Collections -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color: #fff;">Shop Mugs</h6>
+        <ul class="list-unstyled" style="font-size: 0.9rem; color: #fff; line-height: 2;">
+          <li>Ceramic Mugs</li>
+          <li>Travel & To-Go</li>
+          <li>Glassware</li>
+          <li>Personalized Mugs</li>
+          <li>Limited Editions</li>
+          <li>Eco-Friendly Cups</li>
+          <li>Holiday Specials</li>
+          <li>Gift Sets</li>
+          <li>Office Essentials</li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Drinkware & More -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color: #fff;">Drinkware</h6>
+        <ul class="list-unstyled" style="font-size: 0.9rem; color: #fff; line-height: 2;">
+          <li>Tumblers & Flasks</li>
+          <li>Tea Infusers</li>
+          <li>Coffee Accessories</li>
+          <li>Coasters & Mats</li>
+          <li>Spoons & Stirrers</li>
+          <li>Cleaning Brushes</li>
+          <li>Espresso Cups</li>
+          <li>Water Bottles</li>
+          <li>Barware</li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Company -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color: #fff;">Get to know us</h6>
+        <ul class="list-unstyled" style="font-size: 0.9rem; color: #fff; line-height: 2;">
+          <li>Our Story</li>
+          <li>Sustainability</li>
+          <li>Brewing Blog</li>
+          <li>Help Center</li>
+          <li>Bulk Ordering</li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Customer Care -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color: #fff;">For Shoppers</h6>
+        <ul class="list-unstyled" style="font-size: 0.9rem; color: #fff; line-height: 2;">
+          <li>Secure Payments</li>
+          <li>Fragile Shipping</li>
+          <li>Returns Policy</li>
+          <li>Track Order</li>
+        </ul>
+      </div>
+
+      <!-- Column 5: Partnerships -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color: #fff;">Collaborate</h6>
+        <ul class="list-unstyled" style="font-size: 0.9rem; color: #fff; line-height: 2;">
+          <li>Artist Program</li>
+          <li>Brand Partners</li>
+          <li>Affiliate Program</li>
+          <li>Design Guides</li>
+          <li>Wholesale</li>
+        </ul>
+      </div>
+
+      <!-- Column 6: Programs -->
+      <div class="col-md-2">
+        <h6 class="fw-bold mb-3" style="color: #fff;">MugClub Benefits</h6>
+        <ul class="list-unstyled" style="font-size: 0.9rem; color: #fff; line-height: 2;">
+          <li>Rewards Program</li>
+          <li>E-Gift Cards</li>
+          <li>Member Coupons</li>
+          <li>Exclusive Drops</li>
+          <li>Join the Team</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Part: Payment & Branding -->
+    <hr class="my-4" style="color: #ccc;">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <span class="me-3">Secure Payments</span>
+        <i class="fa-brands fa-cc-visa me-2"></i>
+        <i class="fa-brands fa-cc-mastercard me-2"></i>
+        <i class="fa-brands fa-cc-amex me-2"></i>
+        <i class="fa-brands fa-paypal"></i>
+      </div>
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <span class="me-3">Join the MugStore community</span>
+    
+        <img src="data:image/png;base64,..." style="width: 140px;" alt="App Store">
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 3. SEARCH SCRIPT -->
+<script>
+    // 1. Mug Product Data (Only one 'products' array allowed)
+  // 1. Mug Product Data
+const products = [
+    { id: 1, name: "Pink Heart Mug", price: "$12.00", img: "./images-JS/pink heart shaped mug.jpg" },
+    { id: 2, name: "Marble Espresso Cup", price: "$15.00", img: "./images-JS/marble espresso cup.jpg" },
+    { id: 3, name: "Lavender Morning Mug", price: "$18.00", img: "./images-JS/lavender morning mug.jpg" },
+    { id: 4, name: "Cherry dove mug", price: "$20.00", img: "./images-JS/cherry dove mug.jpg" }
+];
+
+// 2. Reference the display area
+const productArea = document.getElementById('product-area');
+
+// 3. The Display Function
+function displayItems(items) {
+    if (!productArea) return; 
+
+    // Get current likes to check which hearts should be pink on load
+    let likedItems = JSON.parse(localStorage.getItem('likedProducts')) || [];
+
+    productArea.innerHTML = items.map(item => {
+        const isLiked = likedItems.some(p => p.name === item.name);
+        const heartStyle = isLiked ? "fa-solid" : "fa-regular";
+
+        return `
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 rounded-4 shadow-sm overflow-hidden h-100">
+                    <img src="${item.img}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="${item.name}">
+                    <div class="card-body text-center">
+                        <h6 class="fw-bold" style="color: #aa5252;">${item.name}</h6>
+                        <p class="text-muted small mb-3">${item.price}</p>
+                        
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <button onclick="addToCart(${item.id})" class="btn btn-sm text-white rounded-pill px-4" style="background-color: #ff4d6d;">
+                                + Add to Cart
+                            </button>
+
+                            <button class="btn border-0 rounded-circle p-2" 
+                                    onclick="addToLikes(this, '${item.name.replace(/'/g, "\\'")}', '${item.img}', '${item.price}')">
+                                <i class="${heartStyle} fa-heart" style="color: #ff4d6d; font-size: 1.3rem;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+    }).join('');
+}
+
+// 4. Function to toggle Likes (Saves data and changes heart color)
+function addToLikes(btn, name, img, price) {
+    let likedProducts = JSON.parse(localStorage.getItem('likedProducts')) || [];
+    const icon = btn.querySelector('i');
+    const index = likedProducts.findIndex(p => p.name === name);
+
+    if (index === -1) {
+        // Not in likes: Add it and turn heart solid
+        likedProducts.push({ name, img, price });
+        icon.classList.replace('fa-regular', 'fa-solid');
+        alert(name + " added to Liked Products! ❤️");
+    } else {
+        // Already in likes: Remove it and turn heart to outline
+        likedProducts.splice(index, 1);
+        icon.classList.replace('fa-solid', 'fa-regular');
+        alert(name + " removed from favorites.");
+    }
+
+    localStorage.setItem('likedProducts', JSON.stringify(likedProducts));
+}
+
+// 5. Search Logic
+function filterProducts() {
+    const searchInput = document.getElementById('search-input');
+    const query = searchInput.value.toLowerCase();
+    const searchGrid = document.getElementById('search-results-grid');
+    
+    const offcanvasElement = document.getElementById('searchOffcanvas');
+    const bsOffcanvas = bootstrap.Offcanvas.getOrCreateInstance(offcanvasElement);
+
+    if (query.length > 0) {
+        // Show offcanvas without stealing focus from the input
+        bsOffcanvas.show(searchInput); 
+
+        // Combine all your product lists
+        const allProducts = [...products, ...newProducts];
+        
+        const matches = allProducts.filter(item => 
+            item.name.toLowerCase().includes(query)
+        );
+
+        if (matches.length > 0) {
+            searchGrid.innerHTML = matches.map(item => `
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm rounded-4 p-2 d-flex flex-row align-items-center gap-3">
+                        <img src="${item.img}" class="rounded-3" style="width: 70px; height: 70px; object-fit: cover;">
+                        <div class="text-start">
+                            <h6 class="mb-0 small fw-bold" style="color: #aa5252;">${item.name}</h6>
+                            <p class="mb-1 small text-muted">${item.price}</p>
+                            <button class="btn btn-sm text-white rounded-pill px-3" 
+                                    style="background-color: #ff4d6d; font-size: 0.7rem;"
+                                    onclick="addToCart(${item.id})">Add</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            searchGrid.innerHTML = `<div class="text-center py-5"><h6>No mugs found... ☕</h6></div>`;
+        }
+    } else {
+        bsOffcanvas.hide();
+    }
+}
+
+
+// 6. Initialize
+displayItems(products);
+
+
+function addToCart(productId) {
+    let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+    
+    // CHANGE IS HERE: We combine 'products' and 'newProducts' 
+    // so the function can find items with IDs higher than 8.
+    const allProducts = [...products, ...newProducts];
+    
+    // Now we search the combined list instead of just 'products'
+    const product = allProducts.find(p => p.id === productId);
+    
+    // Safety check to prevent saving "undefined" items
+    if (!product) {
+        console.error("Product with ID " + productId + " not found!");
+        return;
+    }
+
+    const existingItem = cart.find(item => item.id === productId);
+
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    localStorage.setItem('myCart', JSON.stringify(cart));
+    alert(`${product.name} added to cart!`);
+}
+
+
+
+// 1. New Product Data
+const newProducts = [
+    { id: 9, name: "Midnight Speckle", price: "$14.00", img: './images-JS/midnight speckle.jpg' },
+    { id: 10, name: "Golden Sunrise", price: "$22.00", img: './images-JS/golden sunrise.jpg' },
+    { id: 11, name: "Vintage Rose", price: "$16.00", img: './images-JS/vintage rose.jpg' },
+    { id: 12, name: "Ocean Breeze", price: "$15.00", img: './images-JS/ocean breeze.jpg' },
+    { id: 13, name: "Rustic Clay", price: "$13.00", img: './images-JS/rustic clay.jpg' },
+    { id: 14, name: "Emerald Glaze", price: "$19.00", img: './images-JS/emerald glaze.jpg' },
+    { id: 15, name: "Cozy Charcoal", price: "$11.00", img: './images-JS/cozy charcoal.jpg' },
+    { id: 16, name: "Summer Citrus", price: "$17.00", img: './images-JS/summer citrus.jpg' }
+];
+
+// 2. Function to Display the New Section
+function displayNewSection(items) {
+    const newGrid = document.getElementById('new-product-grid');
+    if (!newGrid) return;
+
+    // Check localStorage so hearts stay pink if already liked
+    let likedItems = JSON.parse(localStorage.getItem('likedProducts')) || [];
+
+    newGrid.innerHTML = items.map(item => {
+        const isLiked = likedItems.some(p => p.name === item.name);
+        const heartStyle = isLiked ? "fa-solid" : "fa-regular";
+
+        return `
+        <div class="col-md-3 col-6 mb-4">
+            <div class="card border-0 rounded-4 h-100" style="box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4), 0 4px 10px rgba(255, 77, 109, 0.3); margin: 5px;">
+                <img src="${item.img}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="${item.name}">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold" style="color: #aa5252;">${item.name}</h6>
+                    <p class="text-muted small mb-3">${item.price}</p>
+                    
+                    <div class="d-flex align-items-center justify-content-center gap-2">
+                        <!-- Add to Cart Button -->
+                        <button onclick="addToCart(${item.id})" class="btn btn-sm text-white rounded-pill px-3" style="background-color: #ff4d6d;">
+                            + Add to Cart
+                        </button>
+
+                        <!-- Heart Button -->
+                        <button class="btn border-0 rounded-circle p-2" 
+                                onclick="addToLikes(this, '${item.name.replace(/'/g, "\\'")}', '${item.img}', '${item.price}')">
+                            <i class="${heartStyle} fa-heart" style="color: #ff4d6d; font-size: 1.2rem;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `}).join('');
+}
+
+// 3. Shared Function to Handle Liking/Unliking
+function addToLikes(btn, name, img, price) {
+    let likedProducts = JSON.parse(localStorage.getItem('likedProducts')) || [];
+    const icon = btn.querySelector('i');
+    const index = likedProducts.findIndex(p => p.name === name);
+
+    if (index === -1) {
+        // Add to Likes
+        likedProducts.push({ name, img, price });
+        icon.classList.replace('fa-regular', 'fa-solid');
+        alert(name + " added to favorites! ❤️");
+    } else {
+        // Remove from Likes
+        likedProducts.splice(index, 1);
+        icon.classList.replace('fa-solid', 'fa-regular');
+        alert(name + " removed from favorites.");
+    }
+
+    localStorage.setItem('likedProducts', JSON.stringify(likedProducts));
+}
+
+// 4. Initialize the display
+displayNewSection(newProducts);
+
+
+
+</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Liked Products</title>
+</head>
+<body style="background-color: #FFF8F0;">
+    <div class="container mt-5">
+        <h1 style="color: #aa5252;">Your Favorite Mugs ❤️</h1>
+        <div id="liked-container" class="row g-4 mt-3"></div>
+        <a href="working model.html" class="btn mt-4" style="background-color: #ff4d6d; color: white;">Back to Shop</a>
+    </div>
+
+    <script>
+        const likedItems = JSON.parse(localStorage.getItem('likedProducts')) || [];
+        const container = document.getElementById('liked-container');
+
+        if (likedItems.length === 0) {
+            container.innerHTML = "<h3>No favorites yet!</h3>";
+        } else {
+            container.innerHTML = likedItems.map(item => `
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 text-center h-100">
+                        <!-- Changed item.image to item.img to match your save logic -->
+                        <img src="${item.img}" class="card-img-top rounded-4" style="height: 200px; object-fit: cover;">
+                        <h6 class="mt-2 fw-bold" style="color: #aa5252;">${item.name}</h6>
+                        <!-- Removed the extra $ because your price already includes it -->
+                        <p class="text-muted">${item.price}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
